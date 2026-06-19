@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hamza El Ouahdani — AI Engineer & Data Scientist</title>
+<meta name="description" content="AI Engineer & Data Scientist specializing in agentic AI for sports, health and injury prevention." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0b0f1a; --bg2:#121829; --card:#161d31; --line:#26304a;
+    --txt:#e8ecf6; --muted:#9aa6c0; --accent:#6c8cff; --accent2:#34d6a8;
+    --grad:linear-gradient(120deg,#6c8cff,#34d6a8);
+    --radius:16px; --maxw:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--txt);
+    font-family:'Inter',system-ui,sans-serif; line-height:1.65;
+    overflow-x:hidden;
+  }
+  body[dir="rtl"]{font-family:'Cairo',system-ui,sans-serif}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  section{padding:90px 0}
+  h2.title{font-size:clamp(1.6rem,3vw,2.3rem);font-weight:800;margin-bottom:8px}
+  .sub{color:var(--muted);margin-bottom:40px;font-size:1.05rem}
+
+  /* NAV */
+  nav{
+    position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);
+    background:rgba(11,15,26,.75);border-bottom:1px solid var(--line);
+  }
+  .navin{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:800;font-size:1.1rem}
+  .logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .navlinks{display:flex;gap:26px;align-items:center}
+  .navlinks a{color:var(--muted);font-size:.95rem;font-weight:500;transition:.2s}
+  .navlinks a:hover{color:var(--txt)}
+  .langbtn{
+    border:1px solid var(--line);background:var(--card);color:var(--txt);
+    padding:7px 14px;border-radius:999px;cursor:pointer;font-weight:600;font-size:.85rem;
+    transition:.2s
+  }
+  .langbtn:hover{border-color:var(--accent)}
+  .menubtn{display:none;background:none;border:none;color:var(--txt);font-size:1.5rem;cursor:pointer}
+
+  /* HERO */
+  .hero{padding:110px 0 80px;position:relative}
+  .hero::before{
+    content:"";position:absolute;inset:0;z-index:-1;
+    background:radial-gradient(600px 300px at 70% 10%,rgba(108,140,255,.18),transparent),
+               radial-gradient(500px 300px at 10% 30%,rgba(52,214,168,.12),transparent);
+  }
+  .badge{
+    display:inline-block;border:1px solid var(--line);background:var(--bg2);
+    color:var(--accent2);padding:6px 14px;border-radius:999px;font-size:.82rem;
+    font-weight:600;margin-bottom:22px
+  }
+  .hero h1{font-size:clamp(2.2rem,5.5vw,3.6rem);font-weight:800;line-height:1.1;margin-bottom:18px}
+  .hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--muted);font-size:1.15rem;max-width:640px;margin-bottom:32px}
+  .cta{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{padding:13px 24px;border-radius:12px;font-weight:600;transition:.2s;cursor:pointer;border:1px solid transparent}
+  .btn.primary{background:var(--grad);color:#08111e}
+  .btn.primary:hover{transform:translateY(-2px)}
+  .btn.ghost{border-color:var(--line);background:var(--card);color:var(--txt)}
+  .btn.ghost:hover{border-color:var(--accent)}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:start}
+  .about-grid p{color:var(--muted);margin-bottom:16px}
+  .facts{display:grid;gap:14px}
+  .fact{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .fact b{display:block;font-size:1.6rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .fact small{color:var(--muted)}
+
+  /* SKILLS */
+  .skills{display:flex;flex-wrap:wrap;gap:12px}
+  .chip{background:var(--card);border:1px solid var(--line);padding:9px 16px;border-radius:10px;font-size:.92rem;font-weight:500}
+  .chip:hover{border-color:var(--accent);color:var(--txt)}
+  .skillcat{margin-bottom:26px}
+  .skillcat h4{margin-bottom:14px;color:var(--accent2);font-size:1rem;font-weight:700}
+
+  /* PROJECTS */
+  .projects{display:grid;gap:24px}
+  .proj{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:30px;transition:.25s;position:relative;overflow:hidden
+  }
+  .proj:hover{border-color:var(--accent);transform:translateY(-4px)}
+  .proj .tag{display:inline-block;font-size:.78rem;font-weight:700;color:#08111e;background:var(--grad);padding:4px 12px;border-radius:999px;margin-bottom:14px}
+  .proj h3{font-size:1.35rem;font-weight:700;margin-bottom:10px}
+  .proj p{color:var(--muted);margin-bottom:18px}
+  .stack{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+  .stack span{font-size:.8rem;color:var(--accent2);border:1px solid var(--line);padding:4px 10px;border-radius:8px}
+  .proj a.code{font-weight:600;color:var(--accent)}
+  .proj a.code:hover{text-decoration:underline}
+
+  /* CONTACT */
+  .contact{text-align:center;background:var(--bg2);border-top:1px solid var(--line)}
+  .contact h2{margin-bottom:14px}
+  .contact p{color:var(--muted);margin-bottom:30px}
+  .social{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+
+  footer{padding:30px 0;text-align:center;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+
+  /* DEMO */
+  .demobtn{font-size:.82rem;font-weight:700;color:#08111e;background:var(--grad);border:none;
+    padding:8px 14px;border-radius:10px;cursor:pointer;margin-inline-start:14px}
+  .demo{margin-top:18px;border-top:1px solid var(--line);padding-top:18px;display:none}
+  .demo.open{display:block;animation:fade .4s ease}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .ctrl{display:grid;gap:10px;margin-bottom:16px}
+  .ctrl label{font-size:.84rem;color:var(--muted);display:flex;justify-content:space-between;gap:10px}
+  .ctrl label span:last-child{color:var(--accent2);font-weight:700}
+  .ctrl input[type=range]{width:100%;accent-color:var(--accent)}
+  .out{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:.9rem}
+  .metric{display:flex;justify-content:space-between;margin-bottom:8px}
+  .bar{height:10px;border-radius:999px;background:var(--bg2);overflow:hidden;margin:4px 0 14px}
+  .bar > i{display:block;height:100%;width:0;border-radius:999px;transition:.4s}
+  .factors{list-style:none;display:grid;gap:6px;margin:0}
+  .factors li{font-size:.82rem;color:var(--muted);padding-inline-start:14px;position:relative}
+  .factors li::before{content:"";position:absolute;inset-inline-start:0;top:8px;width:6px;height:6px;border-radius:50%;background:var(--accent2)}
+  .chat{background:#080c16;border:1px solid var(--line);border-radius:12px;padding:14px;max-height:300px;overflow:auto;font-size:.85rem}
+  .msg{margin-bottom:14px;opacity:0;animation:slidein .4s forwards}
+  @keyframes slidein{to{opacity:1}}
+  .msg .who{font-weight:700;color:var(--accent2);font-size:.8rem;margin-bottom:3px}
+  .msg .who.audit{color:#ffb454}
+  .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.76rem;font-weight:700;background:var(--accent2);color:#08111e}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(24px);transition:.6s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:760px){
+    .navlinks{display:none}
+    .menubtn{display:block}
+    .navlinks.open{display:flex;position:absolute;top:64px;left:0;right:0;flex-direction:column;
+      background:var(--bg2);border-bottom:1px solid var(--line);padding:18px 24px;gap:16px}
+    .about-grid{grid-template-columns:1fr}
+    section{padding:64px 0}
+  }
+</style>
+</head>
+<body dir="ltr">
+
+<!-- NAV -->
+<nav>
+  <div class="wrap navin">
+    <div class="logo">Hamza<span>.</span>EO</div>
+    <div class="navlinks" id="navlinks">
+      <a href="#about" data-en="About" data-ar="نبذة">About</a>
+      <a href="#skills" data-en="Skills" data-ar="المهارات">Skills</a>
+      <a href="#projects" data-en="Projects" data-ar="المشاريع">Projects</a>
+      <a href="#contact" data-en="Contact" data-ar="تواصل">Contact</a>
+      <button class="langbtn" id="langbtn">العربية</button>
+    </div>
+    <button class="menubtn" id="menubtn">☰</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <span class="badge" data-en="Open to remote & global roles" data-ar="متاح للعمل عن بُعد ودولياً">Open to remote &amp; global roles</span>
+    <h1 data-en="Hamza El Ouahdani — <span>AI Engineer</span> & Data Scientist"
+        data-ar="حمزة الوهداني — <span>مهندس ذكاء اصطناعي</span> وعالِم بيانات">Hamza El Ouahdani — <span>AI Engineer</span> &amp; Data Scientist</h1>
+    <p data-en="I build agentic AI systems for sports, health and injury prevention — combining 7+ years in sports performance with data science and multi-agent engineering."
+       data-ar="أبني أنظمة وكلاء ذكاء اصطناعي للرياضة والصحة والوقاية من الإصابات — أدمج خبرة 7+ سنوات في الأداء الرياضي مع علم البيانات وهندسة الوكلاء المتعددين.">
+       I build agentic AI systems for sports, health and injury prevention — combining 7+ years in sports performance with data science and multi-agent engineering.</p>
+    <div class="cta">
+      <a class="btn primary" href="#projects" data-en="View Projects" data-ar="استعرض المشاريع">View Projects</a>
+      <a class="btn ghost" href="https://github.com/Hamzadatablok" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap reveal">
+    <h2 class="title" data-en="About" data-ar="نبذة عني">About</h2>
+    <p class="sub" data-en="A rare hybrid: technology meets human performance." data-ar="ملف هجين نادر: التقنية تلتقي بالأداء البشري.">A rare hybrid: technology meets human performance.</p>
+    <div class="about-grid">
+      <div>
+        <p data-en="I'm a multidisciplinary Data Scientist and AI Engineer who bridges the gap between technology and human health. After 7+ years as a fitness and sports-performance coach, I now build production-grade AI agents that turn movement, injury and recovery data into actionable insight."
+           data-ar="أنا عالِم بيانات ومهندس ذكاء اصطناعي متعدّد التخصصات، أصل بين التقنية وصحة الإنسان. بعد أكثر من 7 سنوات كمدرّب لياقة وأداء رياضي، أبني الآن وكلاء ذكاء اصطناعي بجودة إنتاجية يحوّلون بيانات الحركة والإصابة والتعافي إلى رؤى عملية.">
+           I'm a multidisciplinary Data Scientist and AI Engineer who bridges the gap between technology and human health. After 7+ years as a fitness and sports-performance coach, I now build production-grade AI agents that turn movement, injury and recovery data into actionable insight.</p>
+        <p data-en="My focus: agentic AI (CrewAI, AutoGen, LangGraph), applied to healthcare, injury prevention and smart wearables — with an athlete's discipline and an engineer's rigor."
+           data-ar="تركيزي: وكلاء الذكاء الاصطناعي (CrewAI و AutoGen و LangGraph)، مطبّقة على الرعاية الصحية والوقاية من الإصابات والأجهزة الذكية القابلة للارتداء — بانضباط الرياضي ودقة المهندس.">
+           My focus: agentic AI (CrewAI, AutoGen, LangGraph), applied to healthcare, injury prevention and smart wearables — with an athlete's discipline and an engineer's rigor.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>3</b><small data-en="Agentic AI frameworks mastered" data-ar="أطر وكلاء ذكاء اصطناعي متقَنة">Agentic AI frameworks mastered</small></div>
+        <div class="fact"><b>7+</b><small data-en="Years in sports & health" data-ar="سنوات في الرياضة والصحة">Years in sports &amp; health</small></div>
+        <div class="fact"><b>3</b><small data-en="Languages (AR / FR / EN)" data-ar="لغات (عربي / فرنسي / إنجليزي)">Languages (AR / FR / EN)</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap reveal">
+    <h2 class="title" data-en="Skills" data-ar="المهارات">Skills</h2>
+    <p class="sub" data-en="The toolkit behind the work." data-ar="الأدوات وراء العمل.">The toolkit behind the work.</p>
+
+    <div class="skillcat">
+      <h4 data-en="Agentic AI & LLMs" data-ar="وكلاء الذكاء الاصطناعي والنماذج اللغوية">Agentic AI &amp; LLMs</h4>
+      <div class="skills">
+        <span class="chip">CrewAI</span><span class="chip">AutoGen</span><span class="chip">LangGraph</span>
+        <span class="chip">LangChain</span><span class="chip">Pydantic</span><span class="chip">Prompt Engineering</span>
+        <span class="chip">RAG</span><span class="chip">OpenRouter</span>
+      </div>
+    </div>
+
+    <div class="skillcat">
+      <h4 data-en="Data Science & ML" data-ar="علم البيانات والتعلّم الآلي">Data Science &amp; ML</h4>
+      <div class="skills">
+        <span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">NumPy</span>
+        <span class="chip">Scikit-learn</span><span class="chip">Deep Learning</span><span class="chip">CNN (ResNet/VGG)</span>
+        <span class="chip">AWS SageMaker</span><span class="chip">Data Visualization</span>
+      </div>
+    </div>
+
+    <div class="skillcat">
+      <h4 data-en="Engineering & Tools" data-ar="الهندسة والأدوات">Engineering &amp; Tools</h4>
+      <div class="skills">
+        <span class="chip">Git / GitHub</span><span class="chip">pytest</span><span class="chip">REST APIs</span>
+        <span class="chip">Jupyter</span><span class="chip">Cloud (AWS)</span>
+      </div>
+    </div>
+
+    <div class="skillcat">
+      <h4 data-en="Sports & Health Science" data-ar="علوم الرياضة والصحة">Sports &amp; Health Science</h4>
+      <div class="skills">
+        <span class="chip" data-en="Injury Prevention" data-ar="الوقاية من الإصابات">Injury Prevention</span>
+        <span class="chip" data-en="Sports Nutrition" data-ar="التغذية الرياضية">Sports Nutrition</span>
+        <span class="chip" data-en="Biomechanics" data-ar="الميكانيكا الحيوية">Biomechanics</span>
+        <span class="chip" data-en="Rehabilitation" data-ar="إعادة التأهيل">Rehabilitation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap reveal">
+    <h2 class="title" data-en="Featured Projects" data-ar="مشاريع مختارة">Featured Projects</h2>
+    <p class="sub" data-en="Three agentic AI systems, three frameworks, one mission: AI for human health." data-ar="ثلاثة أنظمة وكلاء، ثلاثة أطر، هدف واحد: الذكاء الاصطناعي لصحة الإنسان.">Three agentic AI systems, three frameworks, one mission: AI for human health.</p>
+
+    <div class="projects">
+
+      <div class="proj">
+        <span class="tag">CrewAI</span>
+        <h3 data-en="Injury Risk Predictor" data-ar="مُتنبّئ خطر الإصابة">Injury Risk Predictor</h3>
+        <p data-en="A multi-agent system that assesses athlete injury risk using the real Acute:Chronic Workload Ratio (ACWR). Three sequential agents analyze, score and advise — with structured Pydantic output and unit-tested science."
+           data-ar="نظام متعدد الوكلاء يقيّم خطر إصابة الرياضي باستخدام نسبة الحِمل الحاد:المزمن (ACWR) الحقيقية. ثلاثة وكلاء متتابعون يحلّلون ويقيّمون وينصحون — بمخرجات Pydantic منظَّمة ومنطق علمي مختبَر.">
+           A multi-agent system that assesses athlete injury risk using the real Acute:Chronic Workload Ratio (ACWR). Three sequential agents analyze, score and advise — with structured Pydantic output and unit-tested science.</p>
+        <div class="stack"><span>CrewAI</span><span>Pydantic</span><span>pytest</span><span>OpenRouter</span></div>
+        <a class="code" href="https://github.com/Hamzadatablok/injury-risk-predictor" target="_blank" rel="noopener" data-en="View Code ↗" data-ar="استعرض الكود ↗">View Code ↗</a>
+        <button class="demobtn" data-demo="d1" data-en="▶ Live Demo" data-ar="▶ محاكاة حية">▶ Live Demo</button>
+        <div class="demo" id="d1">
+          <div class="ctrl">
+            <label><span data-en="Acute load (7-day avg) · chronic=300" data-ar="الحِمل الحاد (متوسط 7 أيام) · المزمن=300">Acute load (7-day avg) · chronic=300</span><span id="i_acute">468</span></label>
+            <input type="range" id="r_acute" min="100" max="700" value="468" />
+            <label><span data-en="Sleep (hours)" data-ar="النوم (ساعات)">Sleep (hours)</span><span id="i_sleep">5.5</span></label>
+            <input type="range" id="r_sleep" min="3" max="9" step="0.5" value="5.5" />
+            <label><span data-en="Resting HR" data-ar="نبض الراحة">Resting HR</span><span id="i_hr">74</span></label>
+            <input type="range" id="r_hr" min="45" max="90" value="74" />
+            <label><span data-en="Previous injuries" data-ar="إصابات سابقة">Previous injuries</span><span id="i_inj">2</span></label>
+            <input type="range" id="r_inj" min="0" max="4" value="2" />
+            <label><span data-en="Soreness (0-10)" data-ar="الإجهاد (0-10)">Soreness (0-10)</span><span id="i_sore">8</span></label>
+            <input type="range" id="r_sore" min="0" max="10" value="8" />
+          </div>
+          <div class="out">
+            <div class="metric"><span>ACWR</span><b id="o_acwr">—</b></div>
+            <div class="metric"><span data-en="Risk score" data-ar="درجة الخطر">Risk score</span><b id="o_score">—</b></div>
+            <div class="bar"><i id="o_bar"></i></div>
+            <ul class="factors" id="o_factors"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj">
+        <span class="tag">AutoGen</span>
+        <h3 data-en="NeuroKine Board" data-ar="اللجنة الطبية الذكية">NeuroKine Board</h3>
+        <p data-en="An AI multidisciplinary medical committee. Four specialized agents — kinesiology, psychology, data analysis and safety — discuss a patient case in a dynamic group chat until they agree on a safe, unified protocol."
+           data-ar="لجنة طبية ذكية متعددة التخصصات. أربعة وكلاء متخصصين — علم الحركة، علم النفس، تحليل البيانات، والسلامة — يتناقشون في حالة مريض عبر محادثة جماعية ديناميكية حتى يتفقوا على بروتوكول آمن موحّد.">
+           An AI multidisciplinary medical committee. Four specialized agents — kinesiology, psychology, data analysis and safety — discuss a patient case in a dynamic group chat until they agree on a safe, unified protocol.</p>
+        <div class="stack"><span>AutoGen v0.4</span><span>SelectorGroupChat</span><span>OpenRouter</span></div>
+        <a class="code" href="https://github.com/Hamzadatablok/neurokine-board" target="_blank" rel="noopener" data-en="View Code ↗" data-ar="استعرض الكود ↗">View Code ↗</a>
+        <button class="demobtn" data-demo="d2" data-en="▶ Live Demo" data-ar="▶ محاكاة حية">▶ Live Demo</button>
+        <div class="demo" id="d2">
+          <button class="btn primary" id="runCommittee" style="font-size:.85rem;padding:9px 16px;margin-bottom:14px" data-en="Run Committee ▶" data-ar="شغّل اللجنة ▶">Run Committee ▶</button>
+          <div class="chat" id="committeeChat"></div>
+        </div>
+      </div>
+
+      <div class="proj">
+        <span class="tag">LangGraph</span>
+        <h3 data-en="Psycho-Kinetic Recovery" data-ar="التعافي المزدوج">Psycho-Kinetic Recovery</h3>
+        <p data-en="A stateful dual rehab system. The athlete checks in daily with pain and mood; physical and mental agents rewrite tomorrow's plan in real time. A safety rule forces a recovery day when needed, and state persists across days."
+           data-ar="نظام تأهيل مزدوج ذو حالة مستمرة. يدخل اللاعب تقييمه اليومي (الألم والمزاج)، فيعيد وكيلان بدني ونفسي كتابة خطة الغد فوراً. قاعدة سلامة تفرض يوم راحة عند الحاجة، والحالة تُحفظ عبر الأيام.">
+           A stateful dual rehab system. The athlete checks in daily with pain and mood; physical and mental agents rewrite tomorrow's plan in real time. A safety rule forces a recovery day when needed, and state persists across days.</p>
+        <div class="stack"><span>LangGraph</span><span>LangChain</span><span>Human-in-the-loop</span></div>
+        <a class="code" href="https://github.com/Hamzadatablok/psycho-kinetic-recovery" target="_blank" rel="noopener" data-en="View Code ↗" data-ar="استعرض الكود ↗">View Code ↗</a>
+        <button class="demobtn" data-demo="d3" data-en="▶ Live Demo" data-ar="▶ محاكاة حية">▶ Live Demo</button>
+        <div class="demo" id="d3">
+          <div class="ctrl">
+            <label><span data-en="Pain today (0-10)" data-ar="الألم اليوم (0-10)">Pain today (0-10)</span><span id="p_pain">7</span></label>
+            <input type="range" id="r_pain" min="0" max="10" value="7" />
+            <label><span data-en="Mood today (0-10)" data-ar="المزاج اليوم (0-10)">Mood today (0-10)</span><span id="p_mood">4</span></label>
+            <input type="range" id="r_mood" min="0" max="10" value="4" />
+          </div>
+          <div class="out">
+            <div class="metric"><span data-en="Tomorrow's load (baseline 400)" data-ar="حِمل الغد (الأساس 400)">Tomorrow's load (baseline 400)</span><b id="p_load">—</b></div>
+            <div class="metric"><span data-en="Mental support" data-ar="الدعم النفسي">Mental support</span><b id="p_support">—</b></div>
+            <div class="metric"><span data-en="Recovery day" data-ar="يوم راحة">Recovery day</span><b id="p_recovery">—</b></div>
+            <ul class="factors" id="p_reasons"></ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="wrap reveal">
+    <h2 class="title" data-en="Let's build something" data-ar="لنبنِ شيئاً معاً">Let's build something</h2>
+    <p data-en="Open to remote AI / Data Science roles, freelance and collaborations in health-tech." data-ar="متاح لوظائف الذكاء الاصطناعي وعلم البيانات عن بُعد، والعمل الحر، والتعاون في مجال التقنية الصحية.">Open to remote AI / Data Science roles, freelance and collaborations in health-tech.</p>
+    <div class="social">
+      <a class="btn primary" href="mailto:hamzaelouahdani28@gmail.com">✉ Email</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/hamza-el-ouahdani-b0090a144" target="_blank" rel="noopener">in LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/Hamzadatablok" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© <span id="year"></span> Hamza El Ouahdani — <span data-en="Built with HTML, CSS & JavaScript." data-ar="مبني بـ HTML و CSS و JavaScript.">Built with HTML, CSS &amp; JavaScript.</span></div>
+</footer>
+
+<script>
+  // year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // mobile menu
+  const menuBtn = document.getElementById('menubtn');
+  const navlinks = document.getElementById('navlinks');
+  menuBtn.addEventListener('click', () => navlinks.classList.toggle('open'));
+  navlinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navlinks.classList.remove('open')));
+
+  // language toggle (EN <-> AR with RTL)
+  let lang = 'en';
+  const langBtn = document.getElementById('langbtn');
+  function setLang(l){
+    lang = l;
+    document.documentElement.lang = l;
+    document.body.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
+    document.querySelectorAll('[data-en]').forEach(el => {
+      el.innerHTML = el.getAttribute('data-' + l);
+    });
+    langBtn.textContent = l === 'ar' ? 'English' : 'العربية';
+  }
+  langBtn.addEventListener('click', () => setLang(lang === 'en' ? 'ar' : 'en'));
+
+  // scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* ===== Live demos — same logic as the real Python projects ===== */
+
+  // toggle demo panels
+  document.querySelectorAll('.demobtn').forEach(b => {
+    b.addEventListener('click', () => {
+      const el = document.getElementById(b.getAttribute('data-demo'));
+      el.classList.toggle('open');
+      if (el.classList.contains('open')) {
+        if (b.getAttribute('data-demo') === 'd1') injUpdate();
+        if (b.getAttribute('data-demo') === 'd3') psyUpdate();
+      }
+    });
+  });
+
+  // --- Injury Risk: compute_acwr + compute_risk ---
+  function computeRisk(acwr, sleep, hr, inj, sore){
+    let score = 0, f = [];
+    if (acwr > 1.5){ score += 40; f.push(`Very high ACWR (${acwr})`); }
+    else if (acwr > 1.3){ score += 25; f.push(`ACWR above optimal (${acwr})`); }
+    else if (acwr < 0.8){ score += 10; f.push(`Low ACWR (${acwr})`); }
+    if (sleep < 6){ score += 20; f.push(`Insufficient sleep (${sleep}h)`); }
+    if (hr > 70){ score += 10; f.push(`Elevated resting HR (${hr})`); }
+    if (inj >= 2){ score += 20; f.push(`Recurrent injuries (${inj})`); }
+    if (sore >= 7){ score += 10; f.push(`High muscle soreness (${sore}/10)`); }
+    score = Math.min(score, 100);
+    const level = score>=70?'critical':score>=45?'high':score>=25?'moderate':'low';
+    return { score, level, factors: f };
+  }
+  function injUpdate(){
+    const v = id => +document.getElementById(id).value;
+    const acute=v('r_acute'), sleep=v('r_sleep'), hr=v('r_hr'), inj=v('r_inj'), sore=v('r_sore');
+    document.getElementById('i_acute').textContent=acute;
+    document.getElementById('i_sleep').textContent=sleep;
+    document.getElementById('i_hr').textContent=hr;
+    document.getElementById('i_inj').textContent=inj;
+    document.getElementById('i_sore').textContent=sore;
+    const acwr = Math.round(acute/300*100)/100;
+    const zone = acwr<0.8?'undertraining':acwr<=1.3?'sweet_spot':'danger';
+    const r = computeRisk(acwr, sleep, hr, inj, sore);
+    document.getElementById('o_acwr').textContent = acwr + ' (' + zone + ')';
+    document.getElementById('o_score').textContent = r.score + '/100 — ' + r.level;
+    const colors = {low:'#34d6a8', moderate:'#ffd454', high:'#ff9f45', critical:'#ff5d5d'};
+    const bar = document.getElementById('o_bar');
+    bar.style.width = r.score + '%';
+    bar.style.background = colors[r.level];
+    document.getElementById('o_factors').innerHTML = r.factors.map(x => `<li>${x}</li>`).join('');
+  }
+  ['r_acute','r_sleep','r_hr','r_inj','r_sore'].forEach(id => {
+    const e = document.getElementById(id); if (e) e.addEventListener('input', injUpdate);
+  });
+
+  // --- Psycho-Kinetic: adjust_plan ---
+  function adjustPlan(pain, mood, baseline){
+    let factor=1.0, support='standard', reasons=[];
+    if (pain>=7){ factor=0.5; reasons.push(`High pain (${pain}/10) → reduce load 50%`); }
+    else if (pain>=4){ factor=0.75; reasons.push(`Moderate pain (${pain}/10) → reduce load 25%`); }
+    else { factor=1.1; reasons.push(`Low pain (${pain}/10) → progress load +10%`); }
+    if (mood<=3){ support='high'; reasons.push(`Low mood (${mood}/10) → increase mental support`); }
+    else if (mood<=6){ support='moderate'; reasons.push(`Average mood (${mood}/10) → moderate mental support`); }
+    else { support='light'; reasons.push(`Good mood (${mood}/10) → light mental support`); }
+    const recovery = pain>=7 && mood<=3;
+    if (recovery){ factor=0; reasons.push('High pain AND low mood → full recovery day'); }
+    return { next: Math.round(baseline*factor*10)/10, support, recovery, reasons };
+  }
+  function psyUpdate(){
+    const pain=+document.getElementById('r_pain').value;
+    const mood=+document.getElementById('r_mood').value;
+    document.getElementById('p_pain').textContent=pain;
+    document.getElementById('p_mood').textContent=mood;
+    const p = adjustPlan(pain, mood, 400);
+    document.getElementById('p_load').textContent = p.next + (p.recovery ? ' (rest)' : '');
+    document.getElementById('p_support').textContent = p.support;
+    document.getElementById('p_recovery').textContent = p.recovery ? 'YES' : 'no';
+    document.getElementById('p_reasons').innerHTML = p.reasons.map(x => `<li>${x}</li>`).join('');
+  }
+  ['r_pain','r_mood'].forEach(id => {
+    const e = document.getElementById(id); if (e) e.addEventListener('input', psyUpdate);
+  });
+
+  // --- NeuroKine Board: streamed committee discussion ---
+  const committeeScript = [
+    {who:'Kinesiology_Expert', t:'Ran assess_athlete → ACWR 1.63 (danger zone), risk score 100/100 (critical).'},
+    {who:'Sports_Psychologist', t:'Athlete is anxious and fears re-injury, but highly motivated. We must manage pressure, not just load.'},
+    {who:'Data_Analyst', t:'Numbers confirm it: acute 468.6 vs chronic 287.1, sleep only 5.5h. Recommend ~20% load reduction and a sleep focus.'},
+    {who:'Safety_Auditor', audit:true, t:'Protocol is safe and balanced — gradual return-to-play with daily monitoring and psychological support.', approved:true}
+  ];
+  const runBtn = document.getElementById('runCommittee');
+  const chatEl = document.getElementById('committeeChat');
+  if (runBtn){
+    runBtn.addEventListener('click', () => {
+      chatEl.innerHTML = '';
+      runBtn.disabled = true;
+      committeeScript.forEach((m, i) => {
+        setTimeout(() => {
+          const d = document.createElement('div');
+          d.className = 'msg';
+          d.innerHTML = `<div class="who ${m.audit?'audit':''}">${m.who}</div>` +
+            `<div>${m.t} ${m.approved?'<span class="pill">APPROVED ✅</span>':''}</div>`;
+          chatEl.appendChild(d);
+          chatEl.scrollTop = chatEl.scrollHeight;
+          if (i === committeeScript.length - 1) runBtn.disabled = false;
+        }, i * 1100);
+      });
+    });
+  }
+</script>
+</body>
+</html>
